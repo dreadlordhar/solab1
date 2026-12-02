@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zaicico Axinia - CV</title>
+  <!-- Foaia de stil vine din containerul cv-css (prin proxy-ul Nginx /css/) -->
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="/img/locatie.svg">
+</head>
+<body>
+  <main class="cv">
+    <aside class="stanga">
+      <!-- Imaginile vin din containerul cv-imagini (prin proxy-ul Nginx /img/) -->
+      <img class="foto" src="/img/foto.jpg" alt="Fotografia Axiniei Zaicico">
+
+      <section>
+        <h2>Despre mine</h2>
+        <p>Sunt o persoană comunicativă, responsabilă și organizată, cu experiență în
+        relaționarea cu clienții, dobândită prin activitatea de chelner. Mă adaptez ușor la
+        situații noi și lucrez bine atât individual, cât și în echipă, având abilități solide
+        de comunicare și de rezolvare a problemelor în context profesional.</p>
+      </section>
+
+      <section>
+        <h2>Limbi vorbite</h2>
+        <ul>
+          <li>Română - nativ</li>
+          <li>Rusă - foarte bine</li>
+          <li>Engleză - nivel A2</li>
+        </ul>
+      </section>
+    </aside>
+
+    <div class="dreapta">
+      <header>
+        <h1>Zaicico Axinia</h1>
+        <p class="subtitlu">Studentă, Universitatea Tehnică a Moldovei, FCIM, grupa IA-242</p>
+      </header>
+
+      <section>
+        <h2>Contact</h2>
+        <p class="contact"><img src="/img/telefon.svg" alt="">+37360191604</p>
+        <p class="contact"><img src="/img/email.svg" alt="">axinia.zaicico@gmail.com</p>
+        <p class="contact"><img src="/img/locatie.svg" alt="">or. Chișinău, str. Studenților</p>
+      </section>
+
+      <section>
+        <h2>Studii</h2>
+        <h3>Liceul Teoretic „Vasile Alecsandri”, or. Călărași<br>2021-2024, profil Real</h3>
+        <p>În cadrul liceului am dezvoltat abilități de gândire critică, comunicare eficientă
+        și colaborare în echipă. Am participat la diverse activități educaționale și
+        extracurriculare care m-au ajutat să-mi consolidez spiritul de responsabilitate și
+        dorința de a mă perfecționa continuu.</p>
+        <h3>Universitatea Tehnică a Moldovei<br>2024-prezent (anul III de studii)</h3>
+        <p>Urmând această specializare, am acumulat cunoștințe de bază în informatică și
+        tehnologia informației, iar studiile mi-au dezvoltat gândirea logică, capacitatea de
+        organizare și abilitățile de lucru individual și în echipă. Am participat la activități
+        practice și proiecte universitare care m-au ajutat să înțeleg modul de aplicare al
+        conceptelor teoretice.</p>
+      </section>
+
+      <section>
+        <h2>Abilități</h2>
+        <ul>
+          <li>Comunicare excelentă cu clienții, dobândită prin experiența de chelner</li>
+          <li>Organizare și gestionare eficientă a sarcinilor</li>
+          <li>Adaptabilitate la situații noi și lucru sub presiune</li>
+          <li>Lucru în echipă și colaborare eficientă</li>
+          <li>Capacitate de învățare rapidă și dorință de perfecționare</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Proiecte</h2>
+        <p>Laboratorul 1 la Sisteme de operare (aplicația Java Swing cu timere, realizată în
+        echipă) rulează în al patrulea container și poate fi deschis direct în browser:</p>
+        <p><a class="buton" href="/lab1/vnc.html?autoconnect=true&amp;resize=scale&amp;path=lab1/websockify">Deschide Lab 1 în browser</a></p>
+      </section>
+    </div>
+  </main>
+  <footer>Site servit din 4 containere Docker: cv-site (HTML), cv-imagini, cv-css, cv-lab1</footer>
+</body>
+</html>

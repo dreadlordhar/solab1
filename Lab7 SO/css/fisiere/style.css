@@ -1,0 +1,106 @@
+/* Foaia de stil a site-ului CV, servita de containerul cv-css */
+:root {
+  --maro: #6b4235;
+  --maro-deschis: #8a6355;
+  --text: #4a3a34;
+  --fundal: #f8f4f2;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background: var(--fundal) url("/img/fundal.jpg") center / cover fixed;
+  line-height: 1.55;
+}
+
+.cv {
+  max-width: 1100px;
+  margin: 40px auto;
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 48px;
+  padding: 0 24px;
+}
+
+.stanga .foto {
+  width: 100%;
+  display: block;
+  border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(107, 66, 53, .18);
+}
+
+.dreapta {
+  border-left: 2px solid var(--maro);
+  padding-left: 48px;
+}
+
+h1 {
+  font-size: 3.4rem;
+  color: var(--maro);
+  margin: 60px 0 4px;
+  line-height: 1.1;
+}
+
+.subtitlu {
+  border-bottom: 2px solid var(--maro);
+  padding-bottom: 18px;
+  margin: 0 0 10px;
+  color: var(--maro-deschis);
+}
+
+h2 {
+  color: var(--maro);
+  font-size: 1.6rem;
+  margin: 32px 0 10px;
+}
+
+h3 {
+  color: var(--maro);
+  font-size: 1rem;
+  margin: 18px 0 6px;
+}
+
+p { text-align: justify; margin: 0 0 10px; }
+
+ul { padding-left: 20px; margin: 0; }
+
+.contact {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.contact img {
+  width: 34px;
+  height: 34px;
+  padding: 6px;
+  border: 1.5px solid var(--maro);
+  border-radius: 50%;
+}
+
+.buton {
+  display: inline-block;
+  padding: 10px 20px;
+  background: var(--maro);
+  color: #fff;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.buton:hover { background: var(--maro-deschis); }
+
+footer {
+  text-align: center;
+  font-size: .85rem;
+  color: var(--maro-deschis);
+  padding: 20px;
+}
+
+@media (max-width: 800px) {
+  .cv { grid-template-columns: 1fr; gap: 24px; }
+  .dreapta { border-left: none; padding-left: 0; }
+  h1 { font-size: 2.4rem; margin-top: 10px; }
+}

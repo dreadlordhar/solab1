@@ -1,0 +1,62 @@
+# Laboratorul 7 SO - Zaicico Axinia, IA-242 (optiunea dificila)
+name: lab7-cv
+
+services:
+  cv-site:
+    build: ./site
+    image: lab7/cv-site:1.0
+    container_name: cv-site
+    ports:
+      - "8080:80"            # singurul port deschis spre gazda
+    networks: [cv-net]
+    volumes:
+      - cv-logs:/var/log/nginx   # jurnalele Nginx raman si dupa stergerea containerului
+    depends_on:
+      cv-imagini: { condition: service_healthy }
+      cv-css:     { condition: service_healthy }
+      cv-lab1:    { condition: service_started }
+    deploy:
+      resources:
+        limits: { cpus: "0.25", memory: 32M }
+    restart: unless-stopped
+
+  cv-imagini:
+    build: ./imagini
+    image: lab7/cv-imagini:1.0
+    container_name: cv-imagini
+    networks: [cv-net]
+    read_only: true
+    tmpfs: [/var/cache/nginx, /var/run]
+    deploy:
+      resources:
+        limits: { cpus: "0.25", memory: 16M }
+    restart: unless-stopped
+
+  cv-css:
+    build: ./css
+    image: lab7/cv-css:1.0
+    container_name: cv-css
+    networks: [cv-net]
+    read_only: true
+    tmpfs: [/var/cache/nginx, /var/run]
+    deploy:
+      resources:
+        limits: { cpus: "0.25", memory: 16M }
+    restart: unless-stopped
+
+  cv-lab1:
+    build: ./lab1
+    image: lab7/cv-lab1:1.0
+    container_name: cv-lab1
+    networks: [cv-net]
+    deploy:
+      resources:
+        limits: { cpus: "1.0", memory: 256M }
+    restart: unless-stopped
+
+networks:
+  cv-net:
+    driver: bridge
+
+volumes:
+  cv-logs:
