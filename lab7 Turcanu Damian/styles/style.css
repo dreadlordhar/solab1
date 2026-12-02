@@ -61,6 +61,7 @@ h1 em, h2 em { color: #9b684d; font-weight: 400; }
 .service-state { color: #577664; }
 .service-items { gap: 7px; }
 .service-items span { padding: 4px 9px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); font-size: 9px; }
+.service-strip .service-unavailable { color: #923e33; }
 .section { display: grid; grid-template-columns: .72fr 1.28fr; gap: 64px; padding: 78px 0; border-bottom: 1px solid var(--line); }
 .section-heading h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 39px; font-weight: 400; line-height: 1.15; letter-spacing: -.04em; }
 .section-heading .eyebrow { margin-bottom: 12px; }

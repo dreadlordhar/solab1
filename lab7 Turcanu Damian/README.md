@@ -28,8 +28,8 @@ Docker Desktop trebuie să fie pornit. Din acest director:
 
 ~~~powershell
 docker compose --profile lab1 up --build -d
-docker compose ps -a
-docker compose logs --no-log-prefix timer-lab1
+docker compose --profile lab1 ps -a
+docker compose --profile lab1 logs --no-log-prefix timer-lab1
 Invoke-WebRequest http://localhost:8097/api/health | Select-Object -ExpandProperty Content
 (Invoke-WebRequest -Method Head http://localhost:8097/assets/styles/style.css).Headers['X-Asset-Source']
 (Invoke-WebRequest -Method Head http://localhost:8097/assets/images/avatar.svg).Headers['X-Asset-Source']
@@ -37,17 +37,28 @@ Invoke-WebRequest http://localhost:8097/api/health | Select-Object -ExpandProper
 
 Pagina poate fi accesată la http://localhost:8097. În lista containerelor, web, images și styles trebuie să fie healthy; timer-lab1 apare ca Exited (0) după finalizarea celor trei planificări.
 
+### Verificarea opririi și revenirii unui serviciu
+
+Cu pagina deschisă, se oprește serviciul de imagini și se verifică dacă indicatorul marchează doar imaginile ca indisponibile. După recreare, indicatorul revine la trei servicii active, fără reîncărcarea paginii.
+
+~~~powershell
+docker compose stop images
+# Verifică indicatorul pe pagină înainte de recreare.
+docker compose up -d --no-deps --force-recreate images
+~~~
+
 Pentru a opri containerele proiectului:
 
 ~~~powershell
-docker compose down
+docker compose --profile lab1 down
 ~~~
 
 Imaginile sunt păstrate pentru o pornire ulterioară. Portul poate fi schimbat prin variabila LAB7_PORT, de exemplu: $env:LAB7_PORT = '8098'.
 
 ## Arhitectură și securitate
 
-- Serviciile comunică prin DNS-ul rețelei Docker folosind numele images și styles; nu se fixează adrese IP.
+- Nginx actualizează adresele serviciilor images și styles prin DNS-ul intern Docker, inclusiv după recrearea lor.
+- Indicatorul din CV verifică separat cele trei servicii și reia verificarea automat.
 - Numai containerul web publică un port, legat la interfața locală 127.0.0.1.
 - Serverele Nginx rulează cu UID 101, pe portul neprivilegiat 8080, cu sistem de fișiere read-only și capabilități eliminate.
 - Aplicația Timer rulează ca UID 10001, fără rețea, într-o imagine Java runtime construită în mai multe etape.
@@ -59,3 +70,4 @@ Imaginile sunt păstrate pentru o pornire ulterioară. Portul poate fi schimbat 
 - Docker Docs, [Networking in Compose](https://docs.docker.com/compose/how-tos/networking/).
 - Docker Docs, [Control startup and shutdown order in Compose](https://docs.docker.com/compose/how-tos/startup-order/).
 - Docker Docs, [Building best practices](https://docs.docker.com/build/building/best-practices/).
+- Nginx, [Upstream module](https://nginx.org/en/docs/http/ngx_http_upstream_module.html).

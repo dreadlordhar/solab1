@@ -4,7 +4,7 @@ services:
   web:
     build:
       context: ./web
-    image: solab1-lab7-web:1.0
+    image: solab1-lab7-web:1.1
     ports:
       - "127.0.0.1:${LAB7_PORT:-8097}:8080"
     depends_on:
@@ -35,7 +35,7 @@ services:
   images:
     build:
       context: ./images
-    image: solab1-lab7-images:1.0
+    image: solab1-lab7-images:1.1
     expose:
       - "8080"
     read_only: true
@@ -61,7 +61,7 @@ services:
   styles:
     build:
       context: ./styles
-    image: solab1-lab7-styles:1.0
+    image: solab1-lab7-styles:1.1
     expose:
       - "8080"
     read_only: true
@@ -89,7 +89,7 @@ services:
       - lab1
     build:
       context: ./timer
-    image: solab1-lab1-timer:1.0
+    image: solab1-lab1-timer:1.1
     init: true
     read_only: true
     tmpfs:

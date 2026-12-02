@@ -19,7 +19,7 @@ public final class TimerApp {
         Timer periodicTimer = new Timer("periodic-timer", true);
         Timer delayTimer = new Timer("delay-timer", true);
         Timer clockTimer = new Timer("clock-timer", true);
-        CountDownLatch oneShotTasks = new CountDownLatch(2);
+        CountDownLatch schedules = new CountDownLatch(3);
 
         log("setup", "Au fost pornite trei obiecte Timer.");
 
@@ -33,6 +33,7 @@ public final class TimerApp {
                 if (tick >= 4) {
                     cancel();
                     log("period", "planificarea periodică s-a încheiat");
+                    schedules.countDown();
                 }
             }
         }, 0L, 1_000L);
@@ -41,7 +42,7 @@ public final class TimerApp {
             @Override
             public void run() {
                 log("delay", "acțiune declanșată după 2,5 secunde");
-                oneShotTasks.countDown();
+                schedules.countDown();
             }
         }, 2_500L);
 
@@ -51,17 +52,18 @@ public final class TimerApp {
             @Override
             public void run() {
                 log("date", "acțiune la momentul planificat " + CLOCK.format(target));
-                oneShotTasks.countDown();
+                schedules.countDown();
             }
         }, targetDate);
 
-        boolean completed = oneShotTasks.await(8, TimeUnit.SECONDS);
-        periodicTimer.cancel();
-        delayTimer.cancel();
-        clockTimer.cancel();
-
-        if (!completed) {
-            throw new IllegalStateException("Acțiunile programate nu s-au încheiat la timp.");
+        try {
+            if (!schedules.await(8, TimeUnit.SECONDS)) {
+                throw new IllegalStateException("Acțiunile programate nu s-au încheiat la timp.");
+            }
+        } finally {
+            periodicTimer.cancel();
+            delayTimer.cancel();
+            clockTimer.cancel();
         }
         log("done", "Toate planificările au fost executate cu succes.");
     }
