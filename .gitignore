@@ -1,0 +1,4 @@
+# fisiere compilate local (Docker compileaza singur codul)
+src/*.class
+# fisier temporar lasat de extensia Code Runner din VS Code
+src/tempCodeRunnerFile.java

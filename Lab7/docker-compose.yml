@@ -1,0 +1,51 @@
+# Lab 7 - varianta dificila: 3 containere pentru site + containerul de la Lab 1
+# Imaginile sunt publicate pe Docker Hub (bambbyyyy/...).
+#   Pornire fara build, pe orice calculator:  docker compose pull; docker compose up -d --no-build
+#   Reconstruire din cod + urcare:            docker compose build; docker compose push
+services:
+  # Containerul 1: pagina CV, singurul expus spre browser (port 8080)
+  cv-web:
+    build: ./web
+    image: bambbyyyy/cv-web:1.0
+    ports:
+      - "8080:80"
+    depends_on: [cv-images, cv-css]
+    volumes:
+      - cv-logs:/var/log/nginx        # jurnalele raman si dupa stergerea containerului
+    networks: [cv-net]
+    restart: unless-stopped
+    mem_limit: 64m
+    cpus: 0.5
+
+  # Containerul 2: imaginile (accesibil doar din reteaua cv-net)
+  cv-images:
+    build: ./images
+    image: bambbyyyy/cv-images:1.0
+    networks: [cv-net]
+    restart: unless-stopped
+    mem_limit: 32m
+    cpus: 0.25
+
+  # Containerul 3: CSS-ul (accesibil doar din reteaua cv-net)
+  cv-css:
+    build: ./css
+    image: bambbyyyy/cv-css:1.0
+    networks: [cv-net]
+    restart: unless-stopped
+    mem_limit: 32m
+    cpus: 0.25
+
+  # Laboratorul 1 (timere Java Swing), vizibil in browser pe portul 6080
+  lab1:
+    build: ..
+    image: bambbyyyy/so-lab1-timer:1.0
+    ports:
+      - "6080:6080"
+    restart: unless-stopped
+    mem_limit: 512m
+
+networks:
+  cv-net:
+
+volumes:
+  cv-logs:

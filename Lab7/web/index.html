@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CV - Nume Prenume</title>
+  <link rel="icon" href="/images/avatar.svg">
+  <!-- CSS-ul vine din containerul 3 (cv-css) -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="hero">
+    <!-- Poza vine din containerul 2 (cv-images) -->
+    <img class="avatar" src="/images/avatar.svg" alt="Fotografie de profil">
+    <div>
+      <h1>Nume Prenume</h1>
+      <p class="subtitle">Student, Tehnologia Informației · grupa IA-242</p>
+      <p class="contact">
+        <img class="icon" src="/images/mail.svg" alt=""> email@exemplu.com
+        <img class="icon" src="/images/github.svg" alt=""> github.com/utilizator
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Despre mine</h2>
+      <p>Student la Universitatea Tehnică a Moldovei, Facultatea Calculatoare, Informatică
+         și Microelectronică. Mă interesează sistemele de operare, virtualizarea și dezvoltarea web.</p>
+    </section>
+
+    <section>
+      <h2>Educație</h2>
+      <div class="item">
+        <h3>Universitatea Tehnică a Moldovei, FCIM</h3>
+        <span class="period">2024 – prezent</span>
+        <p>Programul de studii Tehnologia Informației.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Competențe</h2>
+      <ul class="tags">
+        <li>Java</li><li>HTML / CSS</li><li>Docker</li><li>Linux</li><li>Git</li><li>Nginx</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Proiecte</h2>
+      <div class="item">
+        <h3>Laboratorul 1 – Timere în Java (Swing)</h3>
+        <p>Aplicație cu patru tipuri de timere: interval, moment fix, periodic și condiționat.
+           Rulează într-un container Docker, accesibil din browser prin noVNC (port 6080).</p>
+      </div>
+      <div class="item">
+        <h3>Laboratorul 7 – Virtualizare în Docker</h3>
+        <p>Acest site: HTML, imaginile și CSS-ul sunt servite de trei containere separate,
+           legate printr-o rețea Docker.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Pagină servită de <b>cv-web</b> · imagini din <b>cv-images</b> · stil din <b>cv-css</b>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# Raportul se trimite pe ELSE, nu pe GitHub
+Raport_*.docx
+Raport_*.pdf
+~$*
