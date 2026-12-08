@@ -6,7 +6,7 @@ services:
   # Containerul 1: pagina CV, singurul expus spre browser (port 8080)
   cv-web:
     build: ./web
-    image: bambbyyyy/cv-web:1.1
+    image: bambbyyyy/cv-web:1.2
     ports:
       - "8080:80"
     depends_on: [cv-images, cv-css]
