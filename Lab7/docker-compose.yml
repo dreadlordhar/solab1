@@ -6,7 +6,7 @@ services:
   # Containerul 1: pagina CV, singurul expus spre browser (port 8080)
   cv-web:
     build: ./web
-    image: bambbyyyy/cv-web:1.0
+    image: bambbyyyy/cv-web:1.1
     ports:
       - "8080:80"
     depends_on: [cv-images, cv-css]
@@ -20,7 +20,7 @@ services:
   # Containerul 2: imaginile (accesibil doar din reteaua cv-net)
   cv-images:
     build: ./images
-    image: bambbyyyy/cv-images:1.0
+    image: bambbyyyy/cv-images:1.1
     networks: [cv-net]
     restart: unless-stopped
     mem_limit: 32m
@@ -29,7 +29,7 @@ services:
   # Containerul 3: CSS-ul (accesibil doar din reteaua cv-net)
   cv-css:
     build: ./css
-    image: bambbyyyy/cv-css:1.0
+    image: bambbyyyy/cv-css:1.1
     networks: [cv-net]
     restart: unless-stopped
     mem_limit: 32m

@@ -21,7 +21,10 @@ body {
   border-radius: 50%;
   border: 4px solid #fff;
   flex-shrink: 0;
+  object-fit: cover;
 }
+.contact a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.contact a:hover { text-decoration: underline; }
 .hero h1 { font-size: 2.2rem; }
 .subtitle { opacity: .85; }
 .contact { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
