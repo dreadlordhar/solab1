@@ -38,7 +38,7 @@ services:
   # Laboratorul 1 (timere Java Swing), vizibil in browser pe portul 6080
   lab1:
     build: ..
-    image: bambbyyyy/so-lab1-timer:1.0
+    image: bambbyyyy/so-lab1-timer:1.1
     ports:
       - "6080:6080"
     restart: unless-stopped
